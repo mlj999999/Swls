@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lux-Hacker Interface</title>
+    <style>
+        :root {
+            --bg-black: #0a0a0a;
+            --fancy-orange: #ff6600;
+            --hacker-green: #39ff14;
+            --glass-bg: rgba(255, 102, 0, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--hacker-green);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            border: 2px solid var(--fancy-orange);
+            box-sizing: border-box;
+        }
+
+        /* Top Section: Real-time Clock */
+        #header-info {
+            text-align: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--fancy-orange);
+            width: 100%;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 0 5px var(--hacker-green);
+        }
+
+        /* Second Section: The "Swellshine L2" Concept */
+        #content-section {
+            margin: 40px 0;
+            padding: 20px;
+            background: var(--glass-bg);
+            border-radius: 10px;
+            max-width: 600px;
+            box-shadow: 0 0 15px rgba(255, 102, 0, 0.3);
+        }
+
+        h1 {
+            color: var(--fancy-orange);
+            text-transform: uppercase;
+            text-align: center;
+            border-left: 5px solid var(--hacker-green);
+            padding-left: 10px;
+        }
+
+        /* Third Section: Random Generator */
+        #generator-section {
+            border: 1px dashed var(--fancy-orange);
+            padding: 25px;
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        input {
+            background: transparent;
+            border: 1px solid var(--hacker-green);
+            color: var(--hacker-green);
+            padding: 10px;
+            margin: 5px;
+            width: 80px;
+        }
+
+        button {
+            background: var(--fancy-orange);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: var(--hacker-green);
+            color: black;
+        }
+
+        #result {
+            font-size: 2em;
+            margin-top: 15px;
+            color: var(--fancy-orange);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="header-info">
+        <div id="date"></div>
+        <div id="time"></div>
+    </div>
+
+    <div id="content-section">
+        <h1>Swellshine L2 Protocol</h1>
+        <p>
+            The **Swellshine L2** represents a secondary layer of digital optimization. 
+            It focuses on "restating" core values in a high-frequency environment, 
+            ensuring that every data point shines with efficiency and luxury. 
+            By integrating "Swell" logic, we amplify the signal while dampening the noise.
+        </p>
+    </div>
+
+    <div id="generator-section">
+        <h3 style="color: var(--fancy-orange);">Entropy Generator</h3>
+        <input type="number" id="min" placeholder="Min" value="1">
+        <input type="number" id="max" placeholder="Max" value="100">
+        <br><br>
+        <button onclick="generateRandom()">Execute Calculation</button>
+        <div id="result">--</div>
+    </div>
+
+    <script>
+        // Update Time Function
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('date').innerText = now.toDateString();
+            document.getElementById('time').innerText = now.toLocaleTimeString();
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Random Number Logic
+        function generateRandom() {
+            const min = parseInt(document.getElementById('min').value);
+            const max = parseInt(document.getElementById('max').value);
+            
+            if (isNaN(min) || isNaN(max) || min >= max) {
+                alert("Please enter valid range (Max must be higher than Min)");
+                return;
+            }
+            
+            const rand = Math.floor(Math.random() * (max - min + 1)) + min;
+            document.getElementById('result').innerText = rand;
+        }
+    </script>
+</body>
+</html>
